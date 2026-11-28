@@ -16,10 +16,13 @@ import {
 import { TwoOptionToggle } from './TwoOptionToggle'
 
 // Separate Supabase client for survey project
-const externalSupabase = createClient(
-  process.env.NEXT_PUBLIC_SURVEY_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SURVEY_SUPABASE_ANON_KEY!
-)
+const externalSupabase =
+  process.env.NEXT_PUBLIC_SURVEY_SUPABASE_URL && process.env.NEXT_PUBLIC_SURVEY_SUPABASE_ANON_KEY
+    ? createClient(
+        process.env.NEXT_PUBLIC_SURVEY_SUPABASE_URL,
+        process.env.NEXT_PUBLIC_SURVEY_SUPABASE_ANON_KEY
+      )
+    : null
 
 // Sentinel for “no filter”
 const NO_FILTER = 'unset'
@@ -120,6 +123,9 @@ function useSurveyData(
 
         let data, fetchError
 
+        if (!externalSupabase) {
+          throw new Error('Survey Supabase client is not configured')
+        }
         const functionParamsData = functionParams(activeFilters)
         const { data: functionData, error: functionError } = await externalSupabase.rpc(
           functionName,
