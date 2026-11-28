@@ -4,7 +4,6 @@ import { NextRequest } from 'next/server'
 import OpenAI from 'openai'
 
 export const config = {
-  runtime: 'edge',
   /* To avoid OpenAI errors, restrict to the Vercel Edge Function regions that
   overlap with the OpenAI API regions.
   

@@ -3,7 +3,7 @@ import { createClient } from '@supabase/supabase-js'
 import { ImageResponse } from '@vercel/og'
 import useTicketBg from 'components/LaunchWeek/15/hooks/use-ticket-bg'
 
-export const runtime = 'edge' // 'nodejs' is the default
+export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic' // defaults to auto
 export const fetchCache = 'force-no-store'
 export const revalidate = 0
