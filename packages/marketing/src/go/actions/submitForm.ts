@@ -1,5 +1,3 @@
-'use server'
-
 import { z } from 'zod'
 
 import { CRMClient, type CRMConfig } from '../../crm'
