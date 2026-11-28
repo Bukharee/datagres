@@ -94,8 +94,3 @@ export default async function PartnerCatalogPage({ params }: { params: Promise<P
 
   return <PartnerCatalogDetail partner={partner} serializedListings={serializedListings} />
 }
-
-export async function generateStaticParams() {
-  const slugs = await listCatalogPartnerSlugs()
-  return slugs.map((slug) => ({ slug }))
-}
