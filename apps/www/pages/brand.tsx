@@ -139,20 +139,24 @@ const Index = ({ guideText }: InferGetStaticPropsType<typeof getStaticProps>) =>
 
 // the hero guides are made of the team names, from the docs humans.txt
 export const getStaticProps = async () => {
-  const humans = await readFile(
-    path.join(process.cwd(), '..', 'docs', 'public', 'humans.txt'),
-    'utf8'
-  )
-  const lines = humans.split('\n').map((line) => line.trim())
-  // the names sit between the team intro sentence and the first rule
-  const names = lines
-    .slice(
-      lines.indexOf('TEAM') + 1,
-      lines.findIndex((line) => line.startsWith('_'))
+  try {
+    const humans = await readFile(
+      path.join(process.cwd(), '..', 'docs', 'public', 'humans.txt'),
+      'utf8'
     )
-    .filter(Boolean)
-    .slice(1)
-  return { props: { guideText: `${names.join(' + ')} + `.toUpperCase() } }
+    const lines = humans.split('\n').map((line) => line.trim())
+    // the names sit between the team intro sentence and the first rule
+    const names = lines
+      .slice(
+        lines.indexOf('TEAM') + 1,
+        lines.findIndex((line) => line.startsWith('_'))
+      )
+      .filter(Boolean)
+      .slice(1)
+    return { props: { guideText: `${names.join(' + ')} + `.toUpperCase() } }
+  } catch {
+    return { props: { guideText: 'DATAGRES + ' } }
+  }
 }
 
 export default Index
