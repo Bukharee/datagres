@@ -68,7 +68,7 @@ const Lw15Page = ({ meetups }: Props) => {
   )
 }
 
-export const getServerSideProps: GetServerSideProps = async () => {
+export const getStaticProps = async () => {
   try {
     // Date range for Launch Week 15: July 14th, 2025 to September 1st, 2025
     const afterDate = '2025-07-14T00:00:00.000Z'

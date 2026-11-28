@@ -4,7 +4,9 @@ import { notFound, redirect } from 'next/navigation'
 
 type Params = { slug: string }
 
-export const dynamic = 'force-dynamic'
+export async function generateStaticParams() {
+  return [{ slug: '_placeholder' }]
+}
 
 export default async function PartnerLegacyPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params

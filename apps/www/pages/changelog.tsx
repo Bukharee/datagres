@@ -66,7 +66,7 @@ type PageProps = {
   allIndex: ChangelogTimelineIndexItem[]
 }
 
-export const getServerSideProps: GetServerSideProps<PageProps> = async ({ res }) => {
+export const getStaticProps = async () => {
   const entries = await getChangelogEntries()
   const allIndex = entries.map(toChangelogTimelineIndexItem)
   const firstEntries = entries.slice(0, FEATURED_COUNT)
@@ -97,7 +97,6 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async ({ res })
   const featuredSlugs = new Set(featured.map((entry) => entry.slug))
   const restIndex = allIndex.filter((item) => !featuredSlugs.has(item.slug))
 
-  res.setHeader('Cache-Control', 'public, max-age=900, stale-while-revalidate=900')
   return { props: { featured, restIndex, allIndex } }
 }
 

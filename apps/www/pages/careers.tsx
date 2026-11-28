@@ -31,9 +31,7 @@ const ContributorSchema = z.object({
 
 type Contributor = z.infer<typeof ContributorSchema>
 
-export const getServerSideProps: GetServerSideProps = (async ({ res }) => {
-  // refresh every 5 minutes
-  res.setHeader('Cache-Control', 'public, max-age=300, stale-while-revalidate=300')
+export const getStaticProps = async () => {
 
   const job_res = await fetch('https://api.ashbyhq.com/posting-api/job-board/supabase')
   const job_data = (await job_res.json()) as { jobs: JobItemProps[] }
@@ -88,7 +86,7 @@ export const getServerSideProps: GetServerSideProps = (async ({ res }) => {
 
   // Pass data to the page via props
   return { props: { jobs, placeholderJob: placeholderJob ?? null, contributors } }
-}) satisfies GetServerSideProps<CareersPageProps>
+}
 
 interface CareersPageProps {
   jobs: Record<string, JobItemProps[]>

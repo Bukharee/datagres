@@ -41,6 +41,7 @@ const withBundleAnalyzer = bundleAnalyzer({
  * @type {import('next').NextConfig}
  */
 const nextConfig = {
+  output: 'export',
   basePath: '',
   pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'md', 'mdx'],
   trailingSlash: false,
@@ -89,6 +90,7 @@ const nextConfig = {
   },
   reactStrictMode: true,
   images: {
+    unoptimized: true,
     dangerouslyAllowSVG: false,
     // Next 16 rejects local images with a query string (e.g. `/images/blog/foo/thumb.png?v=3`,
     // used for cache busting) unless `localPatterns` allows it. Omitting `search` allows any.
