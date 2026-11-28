@@ -46,9 +46,7 @@ export default async function TagPage({ params: paramsPromise }: { params: Promi
   const params = await paramsPromise
   const tag = decodeRouteParam(params.tag)
 
-  const cookieStore = await cookies()
-  const cookieView = cookieStore.get(BLOG_VIEW_COOKIE)?.value
-  const initialView: BlogView = isBlogView(cookieView) ? cookieView : 'list'
+  const initialView: BlogView = 'list'
 
   const staticPosts = getSortedPosts({ directory: '_blog', limit: 0, tags: [tag] })
   const blogs = [...staticPosts] as PostTypes[]

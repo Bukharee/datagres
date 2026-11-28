@@ -10,6 +10,10 @@ export const metadata: Metadata = {
   },
 }
 
+export async function generateStaticParams() {
+  return [{ id: '_placeholder' }]
+}
+
 function UserProfileLoading() {
   return (
     <div className="border border-border rounded-lg p-8 text-center text-muted-foreground bg-surface-200">

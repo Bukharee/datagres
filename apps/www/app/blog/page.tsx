@@ -44,11 +44,7 @@ export default async function BlogPage() {
   // route's layout.tsx.
   const initialPosts = allPosts.slice(0, INITIAL_POSTS_LIMIT)
 
-  // Render the list/grid view from a cookie so it matches the user's choice on
-  // first paint (avoids the localStorage hydration flicker).
-  const cookieStore = await cookies()
-  const cookieView = cookieStore.get(BLOG_VIEW_COOKIE)?.value
-  const initialView: BlogView = isBlogView(cookieView) ? cookieView : 'list'
+  const initialView: BlogView = 'list'
 
   return (
     <>

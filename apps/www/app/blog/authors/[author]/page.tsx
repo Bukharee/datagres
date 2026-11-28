@@ -1,6 +1,5 @@
-import { BLOG_VIEW_COOKIE, isBlogView, type BlogView } from 'app/blog/blog-view'
+import { type BlogView } from 'app/blog/blog-view'
 import type { Metadata } from 'next'
-import { cookies } from 'next/headers'
 import { notFound } from 'next/navigation'
 
 import AuthorClient from './AuthorClient'
@@ -23,6 +22,10 @@ for (const author of blogAuthors) {
 // Normalize any author identifier to the canonical author_id
 function toCanonicalAuthorId(identifier: string): string {
   return authorIdLookup.get(identifier) ?? identifier
+}
+
+export async function generateStaticParams() {
+  return Array.from(authorIdLookup.keys()).map((author) => ({ author }))
 }
 
 export async function generateMetadata({
@@ -51,11 +54,7 @@ export default async function AuthorPage({ params: paramsPromise }: { params: Pr
     notFound()
   }
 
-  // Read the list/grid preference from a cookie so the correct view renders on
-  // first paint. Reading a cookie opts this route into dynamic rendering.
-  const cookieStore = await cookies()
-  const cookieView = cookieStore.get(BLOG_VIEW_COOKIE)?.value
-  const initialView: BlogView = isBlogView(cookieView) ? cookieView : 'list'
+  const initialView: BlogView = 'list'
 
   // Get static posts where author field contains this author_id (normalize identifiers)
   const staticPosts = getSortedPosts({ directory: '_blog', limit: 0 }).filter((post: any) => {

@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
 
 import BlogPostClient from './BlogPostClient'
@@ -99,6 +98,12 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   }
 }
 
+export async function generateStaticParams() {
+  return getAllPostSlugs('_blog').map((item: { params: { slug: string } }) => ({
+    slug: item.params.slug,
+  }))
+}
+
 export default async function BlogPostPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params
 
@@ -106,7 +111,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
     throw new Error('Missing slug for app/blog/[slug]/page.tsx')
   }
 
-  const { isEnabled: isDraft } = await draftMode()
+  const isDraft = false
 
   try {
     const postContent = await getPostdata(slug, '_blog')

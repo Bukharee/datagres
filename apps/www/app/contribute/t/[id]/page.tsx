@@ -13,6 +13,10 @@ export const metadata: Metadata = {
   },
 }
 
+export async function generateStaticParams() {
+  return []
+}
+
 export default async function ThreadPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   const thread = await getThreadById(id)

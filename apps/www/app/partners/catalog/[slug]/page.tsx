@@ -15,6 +15,11 @@ import { canonicalAlternates } from '@/lib/canonical'
 
 export const revalidate = 1800
 
+export async function generateStaticParams() {
+  const slugs = await listCatalogPartnerSlugs()
+  return slugs.map((slug) => ({ slug }))
+}
+
 type Params = { slug: string }
 
 const getPartner = cache(
