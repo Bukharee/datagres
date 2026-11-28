@@ -6,24 +6,18 @@ import type { Metadata } from 'next'
 import { unstable_cache } from 'next/cache'
 import { serialize } from 'next-mdx-remote-client/serialize'
 import { notFound } from 'next/navigation'
-import { connection } from 'next/server'
 import { cache } from 'react'
 import remarkGfm from 'remark-gfm'
 
 import PartnerCatalogDetail from './PartnerCatalogDetail'
 import { canonicalAlternates } from '@/lib/canonical'
 
-export const revalidate = 1800
-
-export async function generateStaticParams() {
-  const slugs = await listCatalogPartnerSlugs()
-  return slugs.map((slug) => ({ slug }))
-}
+const REVALIDATE = 1800
 
 type Params = { slug: string }
 
 const getPartner = cache(
-  unstable_cache(getCatalogPartner, ['partner-catalog-partner'], { revalidate })
+  unstable_cache(getCatalogPartner, ['partner-catalog-partner'], { revalidate: REVALIDATE })
 )
 
 const serializeListing = unstable_cache(
@@ -75,7 +69,6 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 }
 
 export default async function PartnerCatalogPage({ params }: { params: Promise<Params> }) {
-  await connection()
   const { slug } = await params
   const partner = await getPartner(slug)
   if (!partner) notFound()
@@ -100,4 +93,9 @@ export default async function PartnerCatalogPage({ params }: { params: Promise<P
   )
 
   return <PartnerCatalogDetail partner={partner} serializedListings={serializedListings} />
+}
+
+export async function generateStaticParams() {
+  const slugs = await listCatalogPartnerSlugs()
+  return slugs.map((slug) => ({ slug }))
 }
