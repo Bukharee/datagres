@@ -43,7 +43,7 @@ const serializeListing = unstable_cache(
       : result
   },
   ['partner-catalog-mdx', JSON.stringify(codeHikeTheme)],
-  { revalidate }
+  { revalidate: REVALIDATE }
 )
 
 export async function generateStaticParams() {
