@@ -48,7 +48,7 @@ const serializeListing = unstable_cache(
 
 export async function generateStaticParams() {
   const slugs = await listCatalogPartnerSlugs()
-  return slugs.map((slug) => ({ slug }))
+  return slugs.length > 0 ? slugs.map((slug) => ({ slug })) : [{ slug: '_placeholder' }]
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
@@ -70,6 +70,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 
 export default async function PartnerCatalogPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params
+  if (slug === '_placeholder') return null
   const partner = await getPartner(slug)
   if (!partner) notFound()
 

@@ -14,11 +14,12 @@ export const metadata: Metadata = {
 }
 
 export async function generateStaticParams() {
-  return []
+  return [{ id: '_placeholder' }]
 }
 
 export default async function ThreadPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
+  if (id === '_placeholder') return null
   const thread = await getThreadById(id)
 
   if (!thread) {

@@ -10,6 +10,7 @@ export async function generateStaticParams() {
 
 export default async function PartnerLegacyPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params
+  if (slug === '_placeholder') return null
 
   const { data: partner } = await supabase
     .from('partners')
