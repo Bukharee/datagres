@@ -67,37 +67,41 @@ type PageProps = {
 }
 
 export const getStaticProps = async () => {
-  const entries = await getChangelogEntries()
-  const allIndex = entries.map(toChangelogTimelineIndexItem)
-  const firstEntries = entries.slice(0, FEATURED_COUNT)
+  try {
+    const entries = await getChangelogEntries()
+    const allIndex = entries.map(toChangelogTimelineIndexItem)
+    const firstEntries = entries.slice(0, FEATURED_COUNT)
 
-  // Serialized independently so one entry's MDX failure doesn't drop the others.
-  const featuredResults = await Promise.allSettled(
-    firstEntries.map(
-      async (entry): Promise<FeaturedEntry> => ({
-        slug: entry.slug,
-        title: entry.frontmatter.title,
-        created_at: entry.sortDate,
-        source: await mdxSerialize(entry.bodySection),
-        changeType: entry.frontmatter.change_type,
-        affectedProducts: entry.frontmatter.affected_products ?? [],
-      })
+    // Serialized independently so one entry's MDX failure doesn't drop the others.
+    const featuredResults = await Promise.allSettled(
+      firstEntries.map(
+        async (entry): Promise<FeaturedEntry> => ({
+          slug: entry.slug,
+          title: entry.frontmatter.title,
+          created_at: entry.sortDate,
+          source: await mdxSerialize(entry.bodySection),
+          changeType: entry.frontmatter.change_type,
+          affectedProducts: entry.frontmatter.affected_products ?? [],
+        })
+      )
     )
-  )
-  const featured = featuredResults.flatMap((result) => {
-    if (result.status === 'rejected') {
-      console.error(result.reason)
-      return []
-    }
-    return [result.value]
-  })
+    const featured = featuredResults.flatMap((result) => {
+      if (result.status === 'rejected') {
+        console.error(result.reason)
+        return []
+      }
+      return [result.value]
+    })
 
-  // Anything not successfully featured falls back to the timeline, so a featured
-  // entry whose MDX failed to serialize doesn't vanish from the page.
-  const featuredSlugs = new Set(featured.map((entry) => entry.slug))
-  const restIndex = allIndex.filter((item) => !featuredSlugs.has(item.slug))
+    // Anything not successfully featured falls back to the timeline, so a featured
+    // entry whose MDX failed to serialize doesn't vanish from the page.
+    const featuredSlugs = new Set(featured.map((entry) => entry.slug))
+    const restIndex = allIndex.filter((item) => !featuredSlugs.has(item.slug))
 
-  return { props: { featured, restIndex, allIndex } }
+    return { props: { featured, restIndex, allIndex } }
+  } catch {
+    return { props: { featured: [], restIndex: [], allIndex: [] } }
+  }
 }
 
 export default function ChangelogPage(props: PageProps) {
