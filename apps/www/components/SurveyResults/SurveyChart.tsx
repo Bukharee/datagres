@@ -13,7 +13,7 @@ import {
   DropdownMenuTrigger,
 } from 'ui'
 
-import { TwoOptionToggle } from '../../../studio/components/ui/TwoOptionToggle'
+import { TwoOptionToggle } from './TwoOptionToggle'
 
 // Separate Supabase client for survey project
 const externalSupabase = createClient(
