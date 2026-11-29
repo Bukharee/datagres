@@ -1024,3 +1024,21 @@ launch week
     opacity: 1 !important;
   }
 }
+
+/* Primary orangish-gold / amber palette override */
+:root,
+[data-theme='dark'],
+.dark {
+  --hue: 65;
+  --primary: oklch(0.78 0.15 65);
+  --primary-solid: oklch(0.56 0.17 56);
+  --primary-solid-foreground: oklch(0.98 0.003 65);
+}
+
+[data-theme='light'],
+.light {
+  --hue: 62;
+  --primary: oklch(0.55 0.16 56);
+  --primary-solid: var(--primary);
+  --primary-solid-foreground: oklch(0.99 0.003 62);
+}
