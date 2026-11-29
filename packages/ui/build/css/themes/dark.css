@@ -1,7 +1,7 @@
 [data-theme='dark'],
 .dark {
   --helpers-os-appearance: Dark;
-  --hue: 157.5;
+  --hue: 65;
   --chroma: 0.005;
   --surface: 0.19;
   --elevation-step: 0.025;
