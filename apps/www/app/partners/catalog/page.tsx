@@ -1,14 +1,16 @@
 import { listCatalogPartners } from '~/lib/marketplaceDb'
 import type { Metadata } from 'next'
 import { unstable_cache } from 'next/cache'
-import { connection } from 'next/server'
+import { Suspense } from 'react'
 
 import IntegrationsContent from './IntegrationsContent'
 import { canonicalAlternates } from '@/lib/canonical'
 
-export const revalidate = 1800
+const REVALIDATE = 1800
 
-const getPartners = unstable_cache(listCatalogPartners, ['partner-catalog'], { revalidate })
+const getPartners = unstable_cache(listCatalogPartners, ['partner-catalog'], {
+  revalidate: REVALIDATE,
+})
 
 const META_TITLE = 'Partners building with Datagres'
 const META_DESCRIPTION =
@@ -27,14 +29,15 @@ export const metadata: Metadata = {
 }
 
 export default async function IntegrationPartnersPage() {
-  await connection()
   const partners = await getPartners()
 
   return (
-    <IntegrationsContent
-      initialPartners={partners}
-      metaTitle={META_TITLE}
-      metaDescription={META_DESCRIPTION}
-    />
+    <Suspense fallback={null}>
+      <IntegrationsContent
+        initialPartners={partners}
+        metaTitle={META_TITLE}
+        metaDescription={META_DESCRIPTION}
+      />
+    </Suspense>
   )
 }

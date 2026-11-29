@@ -6,7 +6,7 @@ import type { Metadata } from 'next'
 import { unstable_cache } from 'next/cache'
 import { serialize } from 'next-mdx-remote-client/serialize'
 import { notFound } from 'next/navigation'
-import { cache } from 'react'
+import { cache, Suspense } from 'react'
 import remarkGfm from 'remark-gfm'
 
 import PartnerCatalogDetail from './PartnerCatalogDetail'
@@ -93,5 +93,9 @@ export default async function PartnerCatalogPage({ params }: { params: Promise<P
     listingsForTabs.map((listing) => serializeListing(listing.content))
   )
 
-  return <PartnerCatalogDetail partner={partner} serializedListings={serializedListings} />
+  return (
+    <Suspense fallback={null}>
+      <PartnerCatalogDetail partner={partner} serializedListings={serializedListings} />
+    </Suspense>
+  )
 }
