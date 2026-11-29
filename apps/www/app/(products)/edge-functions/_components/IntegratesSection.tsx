@@ -20,11 +20,11 @@ const supabaseDark: ThemeRegistration = {
         'entity.name.tag',
         'support.class.component',
       ],
-      settings: { foreground: '#3ecf8e' },
+      settings: { foreground: '#f59e0b' },
     },
     {
       scope: ['constant', 'variable.other.constant', 'support.constant'],
-      settings: { foreground: '#3ecf8e' },
+      settings: { foreground: '#f59e0b' },
     },
     {
       scope: [
@@ -33,7 +33,7 @@ const supabaseDark: ThemeRegistration = {
         'meta.object-literal.key',
         'entity.other.attribute-name',
       ],
-      settings: { foreground: '#3ecf8e' },
+      settings: { foreground: '#f59e0b' },
     },
     { scope: ['string', 'string.quoted'], settings: { foreground: '#ffcda1' } },
     { scope: ['comment', 'punctuation.definition.comment'], settings: { foreground: '#7e7e7e' } },
@@ -94,7 +94,7 @@ const USE_CASES = [
     code: `import { createClient } from 'jsr:@supabase/supabase-js@2'
 
 Deno.serve(async () => {
-  // These are automatically available — no setup needed
+  // These are automatically available â€” no setup needed
   const supabase = createClient(
     Deno.env.get('SUPABASE_URL')!,
     Deno.env.get('SUPABASE_ANON_KEY')!

@@ -1,7 +1,7 @@
 import { createHighlighter, type ThemeRegistration } from 'shiki'
 import { ApiSectionClient } from './ApiSectionClient'
 
-// ── Shiki themes ────────────────────────────────────────────────────────────
+// â”€â”€ Shiki themes â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 const supabaseDark: ThemeRegistration = {
   name: 'supabase-dark',
@@ -22,11 +22,11 @@ const supabaseDark: ThemeRegistration = {
         'entity.name.tag',
         'support.class.component',
       ],
-      settings: { foreground: '#3ecf8e' },
+      settings: { foreground: '#f59e0b' },
     },
     {
       scope: ['constant', 'variable.other.constant', 'support.constant'],
-      settings: { foreground: '#3ecf8e' },
+      settings: { foreground: '#f59e0b' },
     },
     {
       scope: [
@@ -35,7 +35,7 @@ const supabaseDark: ThemeRegistration = {
         'meta.object-literal.key',
         'entity.other.attribute-name',
       ],
-      settings: { foreground: '#3ecf8e' },
+      settings: { foreground: '#f59e0b' },
     },
     { scope: ['string', 'string.quoted'], settings: { foreground: '#ffcda1' } },
     { scope: ['comment', 'punctuation.definition.comment'], settings: { foreground: '#7e7e7e' } },
@@ -43,7 +43,7 @@ const supabaseDark: ThemeRegistration = {
     { scope: ['punctuation'], settings: { foreground: '#ffffff' } },
     { scope: ['constant.numeric'], settings: { foreground: '#ededed' } },
     { scope: ['markup.underline.link'], settings: { foreground: '#ffffff' } },
-    { scope: ['markup.inserted'], settings: { foreground: '#3ecf8e' } },
+    { scope: ['markup.inserted'], settings: { foreground: '#f59e0b' } },
     { scope: ['markup.deleted'], settings: { foreground: '#F06A50' } },
   ],
 }
@@ -91,7 +91,7 @@ const supabaseLight: ThemeRegistration = {
   ],
 }
 
-// ── Language → Shiki lang mapping ───────────────────────────────────────────
+// â”€â”€ Language â†’ Shiki lang mapping â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 const LANG_MAP: Record<string, string> = {
   JavaScript: 'javascript',
@@ -102,7 +102,7 @@ const LANG_MAP: Record<string, string> = {
   Swift: 'swift',
 }
 
-// ── API examples per language ───────────────────────────────────────────────
+// â”€â”€ API examples per language â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 const API_EXAMPLES = [
   {
@@ -383,7 +383,7 @@ let response = try await supabase
   },
 ]
 
-// ── Server component: pre-highlights all code ───────────────────────────────
+// â”€â”€ Server component: pre-highlights all code â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 export async function ApiSection() {
   const hl = await createHighlighter({

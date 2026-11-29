@@ -9,7 +9,7 @@ export const SupabaseWordmark = ({ className }: { className?: string }) => {
       aria-label="Datagres logo"
       role="img"
     >
-      <rect x="8" y="8" width="97" height="97" rx="26" fill="#3ECF8E" />
+      <rect x="8" y="8" width="97" height="97" rx="26" fill="#f59e0b" />
       <text
         x="56.5"
         y="85"

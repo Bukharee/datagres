@@ -2,7 +2,7 @@ import { createHighlighter, type ThemeRegistration } from 'shiki'
 
 import { FrameworksSectionClient } from './FrameworksSectionClient'
 
-// ── Shiki themes ────────────────────────────────────────────────────────────
+// â”€â”€ Shiki themes â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 const supabaseDark: ThemeRegistration = {
   name: 'supabase-dark',
@@ -23,11 +23,11 @@ const supabaseDark: ThemeRegistration = {
         'entity.name.tag',
         'support.class.component',
       ],
-      settings: { foreground: '#3ecf8e' },
+      settings: { foreground: '#f59e0b' },
     },
     {
       scope: ['constant', 'variable.other.constant', 'support.constant'],
-      settings: { foreground: '#3ecf8e' },
+      settings: { foreground: '#f59e0b' },
     },
     {
       scope: [
@@ -36,7 +36,7 @@ const supabaseDark: ThemeRegistration = {
         'meta.object-literal.key',
         'entity.other.attribute-name',
       ],
-      settings: { foreground: '#3ecf8e' },
+      settings: { foreground: '#f59e0b' },
     },
     { scope: ['string', 'string.quoted'], settings: { foreground: '#ffcda1' } },
     { scope: ['comment', 'punctuation.definition.comment'], settings: { foreground: '#7e7e7e' } },
@@ -44,7 +44,7 @@ const supabaseDark: ThemeRegistration = {
     { scope: ['punctuation'], settings: { foreground: '#ffffff' } },
     { scope: ['constant.numeric'], settings: { foreground: '#ededed' } },
     { scope: ['markup.underline.link'], settings: { foreground: '#ffffff' } },
-    { scope: ['markup.inserted'], settings: { foreground: '#3ecf8e' } },
+    { scope: ['markup.inserted'], settings: { foreground: '#f59e0b' } },
     { scope: ['markup.deleted'], settings: { foreground: '#F06A50' } },
   ],
 }
@@ -92,7 +92,7 @@ const supabaseLight: ThemeRegistration = {
   ],
 }
 
-// ── Framework data ──────────────────────────────────────────────────────────
+// â”€â”€ Framework data â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 const frameworksList: {
   name: string
@@ -235,7 +235,7 @@ const { data: todos } = await useAsyncData(
   },
 ]
 
-// ── Example links per framework ──────────────────────────────────────────────
+// â”€â”€ Example links per framework â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 const frameworkExamples: Record<
   string,
@@ -327,7 +327,7 @@ const frameworkExamples: Record<
   ],
 }
 
-// ── Server component: pre-highlights all code ───────────────────────────────
+// â”€â”€ Server component: pre-highlights all code â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 export async function FrameworksSection() {
   const hl = await createHighlighter({

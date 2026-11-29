@@ -19,11 +19,11 @@ export const supabaseDark: ThemeRegistration = {
         'entity.name.tag',
         'support.class.component',
       ],
-      settings: { foreground: '#3ecf8e' },
+      settings: { foreground: '#f59e0b' },
     },
     {
       scope: ['constant', 'variable.other.constant', 'support.constant'],
-      settings: { foreground: '#3ecf8e' },
+      settings: { foreground: '#f59e0b' },
     },
     {
       scope: [
@@ -32,7 +32,7 @@ export const supabaseDark: ThemeRegistration = {
         'meta.object-literal.key',
         'entity.other.attribute-name',
       ],
-      settings: { foreground: '#3ecf8e' },
+      settings: { foreground: '#f59e0b' },
     },
     {
       scope: ['string', 'string.quoted'],
@@ -46,7 +46,7 @@ export const supabaseDark: ThemeRegistration = {
     { scope: ['punctuation'], settings: { foreground: '#ffffff' } },
     { scope: ['constant.numeric'], settings: { foreground: '#ededed' } },
     { scope: ['markup.underline.link'], settings: { foreground: '#ffffff' } },
-    { scope: ['markup.inserted'], settings: { foreground: '#3ecf8e' } },
+    { scope: ['markup.inserted'], settings: { foreground: '#f59e0b' } },
     { scope: ['markup.deleted'], settings: { foreground: '#F06A50' } },
   ],
 }

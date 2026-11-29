@@ -6,7 +6,7 @@ import { cn } from 'ui'
 const CHART_COLORS = {
   TICK: 'var(--background-overlay-hover)',
   AXIS: 'var(--background-overlay-hover)',
-  GREEN_1: 'hsl(var(--brand-default))', // #3ECF8E
+  GREEN_1: 'hsl(var(--brand-default))', // #f59e0b
   GREEN_2: 'hsl(var(--brand-500))',
 }
 

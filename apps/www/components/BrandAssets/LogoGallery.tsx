@@ -148,7 +148,7 @@ const COLORS: BrandColor[] = [
     name: 'Supabase green',
     token: 'brand-default',
     value: 'hsl(var(--brand-default))',
-    hex: '#3ECF8E',
+    hex: '#f59e0b',
     rgb: 'rgb(62 207 142)',
     hsl: 'hsl(153.1 60.2% 52.7%)',
     oklch: 'oklch(76.2% 0.154 159.4)',

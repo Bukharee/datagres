@@ -32,7 +32,7 @@ const MAX_MESSAGES = 20
 
 const initialMessages: ChatMsg[] = [
   { id: 1, user: 'Alice', text: 'Hey, is the deploy ready?' },
-  { id: 2, user: 'Bob', text: 'Almost — running final tests now.' },
+  { id: 2, user: 'Bob', text: 'Almost â€” running final tests now.' },
   { id: 3, user: 'Alice', text: 'Nice, let me know when it\u2019s live.' },
 ]
 
@@ -265,13 +265,13 @@ function DatabaseChangesSkeleton() {
 }
 
 const PRESENCE_USERS = [
-  { name: 'Alan', initials: 'AD', color: '#3ECF8E' },
+  { name: 'Alan', initials: 'AD', color: '#f59e0b' },
   { name: 'Jonny', initials: 'JW', color: '#6c63ff' },
   { name: 'Copple', initials: 'CP', color: '#F06A50' },
   { name: 'Terry', initials: 'TP', color: '#f1a10d' },
 ]
 
-// Subtle looping paths — small movements around a home position
+// Subtle looping paths â€” small movements around a home position
 const CURSOR_PATHS: { x: number; y: number }[][] = [
   [
     { x: 24, y: 38 },
@@ -311,7 +311,7 @@ function PresenceCursor({
   path: { x: number; y: number }[]
   duration: number
 }) {
-  // Build looping keyframes — close the loop by appending the first point
+  // Build looping keyframes â€” close the loop by appending the first point
   const xFrames = [...path.map((p) => `${p.x}%`), `${path[0].x}%`]
   const yFrames = [...path.map((p) => `${p.y}%`), `${path[0].y}%`]
 
@@ -373,7 +373,7 @@ function PresenceSkeleton() {
       onMouseLeave={() => setHovered(false)}
       onMouseMove={handleMouseMove}
     >
-      {/* Stacked avatars — top right (inset so box-shadow rings clear overflow-hidden) */}
+      {/* Stacked avatars â€” top right (inset so box-shadow rings clear overflow-hidden) */}
       <div className="absolute right-5 top-3.5 z-10 flex -space-x-0.75 p-1">
         {PRESENCE_USERS.map((user, i) => (
           <div
@@ -388,7 +388,7 @@ function PresenceSkeleton() {
             {user.initials}
           </div>
         ))}
-        {/* Your avatar — appears on hover (width for layout, inner scale for pop-in) */}
+        {/* Your avatar â€” appears on hover (width for layout, inner scale for pop-in) */}
         <motion.div
           className="relative shrink-0 min-w-0"
           style={{ zIndex: PRESENCE_USERS.length + 1 }}
@@ -425,7 +425,7 @@ function PresenceSkeleton() {
         />
       ))}
 
-      {/* Your cursor — follows mouse on hover */}
+      {/* Your cursor â€” follows mouse on hover */}
       {hovered && (
         <div className="pointer-events-none absolute z-20" style={{ left: mouse.x, top: mouse.y }}>
           <svg
@@ -571,7 +571,7 @@ function BroadcastSkeleton() {
 
   return (
     <div className="relative h-full w-full">
-      {/* Source node — top center */}
+      {/* Source node â€” top center */}
       <div className="absolute left-1/2 top-5 z-10 -translate-x-1/2">
         <div className="flex items-center gap-2 rounded-xl border border-border bg-surface-100 px-3 py-2 shadow-xs dark:shadow-sm">
           <svg
@@ -617,7 +617,7 @@ function BroadcastSkeleton() {
             />
             <path
               d={line.d}
-              stroke="#3ECF8E"
+              stroke="#f59e0b"
               strokeWidth="2"
               strokeLinecap="round"
               strokeDasharray="40 560"
@@ -629,7 +629,7 @@ function BroadcastSkeleton() {
         ))}
       </svg>
 
-      {/* Destination nodes — positioned to match SVG path endpoints */}
+      {/* Destination nodes â€” positioned to match SVG path endpoints */}
       {BROADCAST_CLIENTS.map((client, i) => {
         const xPercent = [23.2, 39.5, 61, 77][i]
         const isFlashing = flashSet.has(i)
@@ -673,7 +673,7 @@ export function FeaturesSection() {
           <span className="text-foreground">to go realtime</span>
         </h3>
         <p className="text-foreground-lighter text-sm lg:text-base">
-          Database changes, presence tracking, and broadcast messaging — everything you need to
+          Database changes, presence tracking, and broadcast messaging â€” everything you need to
           build collaborative, real-time applications.
         </p>
       </div>

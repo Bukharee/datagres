@@ -3,16 +3,16 @@
 .dark {
   --code-token-keyword: #bda4ff;
   --code-foreground: #ffffff;
-  --code-token-constant: #3ecf8e;
+  --code-token-constant: #f59e0b;
   --code-token-string: #ffcda1;
   --code-token-comment: #949494;
   --code-token-parameter: #ffffff;
-  --code-token-function: #3ecf8e;
+  --code-token-function: #f59e0b;
   --code-token-string-expression: #ffcda1;
   --code-token-punctuation: #ffffff;
   --code-token-link: #ffffff;
   --code-token-number: #ffffff;
-  --code-token-property: #3ecf8e;
+  --code-token-property: #f59e0b;
   --code-token-variable: var(--code-foreground);
   --code-highlight-color: #232323;
   --shadow-codeblock:

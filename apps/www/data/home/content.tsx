@@ -17,7 +17,7 @@ export default () => {
           <span className="block text-[#F4FFFA00] bg-clip-text bg-linear-to-b from-foreground to-foreground-light">
             Build in a weekend
           </span>
-          <span className="text-transparent bg-clip-text bg-linear-to-br from-[#3ECF8E] via-[#3ECF8E] to-[#3ecfb2] block md:ml-0">
+          <span className="text-transparent bg-clip-text bg-linear-to-br from-[#f59e0b] via-[#f59e0b] to-[#3ecfb2] block md:ml-0">
             Scale to millions
           </span>
         </>

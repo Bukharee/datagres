@@ -18,11 +18,11 @@ The table lists each logo file and where to use it.
 
 | Asset                          | Artwork                                                  | Use on                    | SVG                                                                                                                      | PNG                                                                                          |
 | ------------------------------ | -------------------------------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| Wordmark for light backgrounds | Green symbol and black lettering, transparent background | Light backgrounds         | [supabase-logo-green-black-transparent.svg](https://supabase.com/brand-assets/supabase-logo-green-black-transparent.svg) | [PNG, 2322×449](https://supabase.com/brand-assets/supabase-logo-green-black-transparent.png) |
-| Wordmark for dark backgrounds  | Green symbol and white lettering, transparent background | Dark backgrounds          | [supabase-logo-green-white-transparent.svg](https://supabase.com/brand-assets/supabase-logo-green-white-transparent.svg) | [PNG, 2322×449](https://supabase.com/brand-assets/supabase-logo-green-white-transparent.png) |
-| Icon                           | Green symbol only, no lettering, transparent background  | Light or dark backgrounds | [supabase-icon-green-transparent.svg](https://supabase.com/brand-assets/supabase-icon-green-transparent.svg)             | [PNG, 436×449](https://supabase.com/brand-assets/supabase-icon-green-transparent.png)        |
-| One-color wordmark, black      | Black symbol and lettering, transparent background       | Light backgrounds         | [supabase-logo-black-transparent.svg](https://supabase.com/brand-assets/supabase-logo-black-transparent.svg)             | [PNG, 2000×389](https://supabase.com/brand-assets/supabase-logo-black-transparent.png)       |
-| One-color wordmark, white      | White symbol and lettering, transparent background       | Dark backgrounds          | [supabase-logo-white-transparent.svg](https://supabase.com/brand-assets/supabase-logo-white-transparent.svg)             | [PNG, 2000×389](https://supabase.com/brand-assets/supabase-logo-white-transparent.png)       |
+| Wordmark for light backgrounds | Green symbol and black lettering, transparent background | Light backgrounds         | [supabase-logo-green-black-transparent.svg](https://supabase.com/brand-assets/supabase-logo-green-black-transparent.svg) | [PNG, 2322Ã—449](https://supabase.com/brand-assets/supabase-logo-green-black-transparent.png) |
+| Wordmark for dark backgrounds  | Green symbol and white lettering, transparent background | Dark backgrounds          | [supabase-logo-green-white-transparent.svg](https://supabase.com/brand-assets/supabase-logo-green-white-transparent.svg) | [PNG, 2322Ã—449](https://supabase.com/brand-assets/supabase-logo-green-white-transparent.png) |
+| Icon                           | Green symbol only, no lettering, transparent background  | Light or dark backgrounds | [supabase-icon-green-transparent.svg](https://supabase.com/brand-assets/supabase-icon-green-transparent.svg)             | [PNG, 436Ã—449](https://supabase.com/brand-assets/supabase-icon-green-transparent.png)        |
+| One-color wordmark, black      | Black symbol and lettering, transparent background       | Light backgrounds         | [supabase-logo-black-transparent.svg](https://supabase.com/brand-assets/supabase-logo-black-transparent.svg)             | [PNG, 2000Ã—389](https://supabase.com/brand-assets/supabase-logo-black-transparent.png)       |
+| One-color wordmark, white      | White symbol and lettering, transparent background       | Dark backgrounds          | [supabase-logo-white-transparent.svg](https://supabase.com/brand-assets/supabase-logo-white-transparent.svg)             | [PNG, 2000Ã—389](https://supabase.com/brand-assets/supabase-logo-white-transparent.png)       |
 
 ## Colors
 
@@ -30,7 +30,7 @@ Supabase green is the main color of the logo symbol. The grays are background co
 
 | Name           | Token            | HEX       | RGB                | HSL                      | OKLCH                      |
 | -------------- | ---------------- | --------- | ------------------ | ------------------------ | -------------------------- |
-| Supabase green | `brand-default`  | `#3ECF8E` | `rgb(62 207 142)`  | `hsl(153.1 60.2% 52.7%)` | `oklch(76.2% 0.154 159.4)` |
+| Supabase green | `brand-default`  | `#f59e0b` | `rgb(62 207 142)`  | `hsl(153.1 60.2% 52.7%)` | `oklch(76.2% 0.154 159.4)` |
 | Dark gray      | `gray-dark-200`  | `#1C1C1C` | `rgb(28 28 28)`    | `hsl(0 0% 11%)`          | `oklch(22.6% 0 0)`         |
 | Light gray     | `gray-light-200` | `#F8F8F8` | `rgb(248 248 248)` | `hsl(0 0% 97.3%)`        | `oklch(97.9% 0 0)`         |
 

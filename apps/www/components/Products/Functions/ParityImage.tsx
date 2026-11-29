@@ -19,7 +19,7 @@ function SyncLines({ isHovered }: { isHovered: boolean }) {
       className="flex flex-col gap-1.5 items-center justify-center"
       style={{ width: SYNC_WIDTH, transform: 'skewX(-12deg)' }}
     >
-      {/* → green shimmer */}
+      {/* â†’ green shimmer */}
       <div
         className="relative w-full h-px bg-border overflow-hidden"
         style={{ maskImage: tipMask, WebkitMaskImage: tipMask }}
@@ -27,13 +27,13 @@ function SyncLines({ isHovered }: { isHovered: boolean }) {
         <motion.div
           className="absolute inset-0"
           style={{
-            background: 'linear-gradient(to right, transparent 0%, #3ecf8e 50%, transparent 100%)',
+            background: 'linear-gradient(to right, transparent 0%, #f59e0b 50%, transparent 100%)',
           }}
           animate={isHovered ? { x: ['-100%', '100%'] } : { x: '-100%' }}
           transition={shimmerTransition(0)}
         />
       </div>
-      {/* ← purple shimmer */}
+      {/* â† purple shimmer */}
       <div
         className="relative w-full h-px bg-border overflow-hidden"
         style={{ maskImage: tipMask, WebkitMaskImage: tipMask }}
@@ -97,14 +97,14 @@ const ParityImage = ({ isHovered = false }: { isHovered?: boolean }) => (
         />
       </svg>
 
-      {/* Dev badge — green border + shadow on hover */}
+      {/* Dev badge â€” green border + shadow on hover */}
       <div
         className="py-2 px-4 bg-alternative-200 rounded-lg flex-col justify-center items-center transition-all duration-300"
         style={
           isHovered
             ? {
-                border: '1px solid #3ecf8e',
-                boxShadow: '0 0 12px 0 #3ecf8e40',
+                border: '1px solid #f59e0b',
+                boxShadow: '0 0 12px 0 #f59e0b40',
               }
             : {
                 border: '1px solid var(--border-default)',
@@ -117,7 +117,7 @@ const ParityImage = ({ isHovered = false }: { isHovered?: boolean }) => (
 
       <SyncLines isHovered={isHovered} />
 
-      {/* Prod badge — purple border + shadow on hover */}
+      {/* Prod badge â€” purple border + shadow on hover */}
       <div
         className="py-2 px-4 bg-alternative-200 rounded-lg flex-col justify-center items-center transition-all duration-300"
         style={

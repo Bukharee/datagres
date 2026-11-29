@@ -47,52 +47,52 @@ const monokaiCustomTheme = {
       color: '#bf79db',
     },
     'hljs-string': {
-      color: '#3ECF8E',
+      color: '#f59e0b',
     },
     'hljs-bullet': {
-      color: '#3ECF8E',
+      color: '#f59e0b',
     },
     'hljs-subst': {
-      color: '#3ECF8E',
+      color: '#f59e0b',
     },
     'hljs-title': {
-      color: '#3ECF8E',
+      color: '#f59e0b',
       fontWeight: 'normal',
     },
     'hljs-section': {
-      color: '#3ECF8E',
+      color: '#f59e0b',
       fontWeight: 'normal',
     },
     'hljs-emphasis': {
-      color: '#3ECF8E',
+      color: '#f59e0b',
     },
     'hljs-type': {
-      color: '#3ECF8E',
+      color: '#f59e0b',
       fontWeight: 'normal',
     },
     'hljs-built_in': {
-      color: '#3ECF8E',
+      color: '#f59e0b',
     },
     'hljs-builtin-name': {
-      color: '#3ECF8E',
+      color: '#f59e0b',
     },
     'hljs-selector-attr': {
-      color: '#3ECF8E',
+      color: '#f59e0b',
     },
     'hljs-selector-pseudo': {
-      color: '#3ECF8E',
+      color: '#f59e0b',
     },
     'hljs-addition': {
-      color: '#3ECF8E',
+      color: '#f59e0b',
     },
     'hljs-variable': {
-      color: '#3ECF8E',
+      color: '#f59e0b',
     },
     'hljs-template-tag': {
-      color: '#3ECF8E',
+      color: '#f59e0b',
     },
     'hljs-template-variable': {
-      color: '#3ECF8E',
+      color: '#f59e0b',
     },
     'hljs-comment': {
       color: '#75715e',

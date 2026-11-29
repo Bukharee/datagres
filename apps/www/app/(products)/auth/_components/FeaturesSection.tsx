@@ -124,7 +124,7 @@ function ProvidersSkeleton() {
     <div
       ref={containerRef}
       role="img"
-      aria-label="A grid of social sign-in provider icons — Google, GitHub, Apple, Discord, and more — with one highlighted at a time"
+      aria-label="A grid of social sign-in provider icons â€” Google, GitHub, Apple, Discord, and more â€” with one highlighted at a time"
       className="flex items-center justify-center w-full h-full relative overflow-hidden pointer-events-none select-none"
       style={{
         maskImage: 'radial-gradient(ellipse 70% 70% at 50% 50%, black 30%, transparent 75%)',
@@ -172,7 +172,7 @@ function IntegratedSkeleton() {
   return (
     <div
       role="img"
-      aria-label="Preview of Datagres Auth UI components — magic link sign-in, profile, organization setup, email verification, sign-up, password reset, account chooser, session tokens, and two-factor authentication"
+      aria-label="Preview of Datagres Auth UI components â€” magic link sign-in, profile, organization setup, email verification, sign-up, password reset, account chooser, session tokens, and two-factor authentication"
       className="relative flex h-full w-full items-center justify-center overflow-hidden pointer-events-none select-none"
       style={{
         maskImage:
@@ -261,7 +261,7 @@ function IntegratedSkeleton() {
                   height="14"
                   viewBox="0 0 24 24"
                   fill="none"
-                  stroke="#3ECF8E"
+                  stroke="#f59e0b"
                   strokeWidth="1.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -278,7 +278,7 @@ function IntegratedSkeleton() {
                     key={i}
                     className="flex h-6 w-5 items-center justify-center rounded border border-border bg-surface-200 text-[10px] text-foreground-muted"
                   >
-                    {i < 3 ? '•' : ''}
+                    {i < 3 ? 'â€¢' : ''}
                   </div>
                 ))}
               </div>
@@ -295,7 +295,7 @@ function IntegratedSkeleton() {
                   />
                   <path
                     d="M45.317 2.07103C48.1765 -1.53037 53.9745 0.442937 54.0434 5.041L54.4849 72.2922H9.83113C1.64038 72.2922 -2.92775 62.8321 2.1655 56.4175L45.317 2.07103Z"
-                    fill="#3ECF8E"
+                    fill="#f59e0b"
                   />
                 </svg>
               </div>
@@ -323,7 +323,7 @@ function IntegratedSkeleton() {
                 <span className="text-[10px] font-medium text-foreground">New password</span>
                 <div className="flex h-6 items-center rounded border border-border bg-surface-200 px-2">
                   <span className="text-[10px] tracking-widest text-foreground-muted">
-                    ••••••••
+                    â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢
                   </span>
                 </div>
               </div>
@@ -348,7 +348,7 @@ function IntegratedSkeleton() {
                     />
                     <path
                       d="M45.317 2.07103C48.1765 -1.53037 53.9745 0.442937 54.0434 5.041L54.4849 72.2922H9.83113C1.64038 72.2922 -2.92775 62.8321 2.1655 56.4175L45.317 2.07103Z"
-                      fill="#3ECF8E"
+                      fill="#f59e0b"
                     />
                   </svg>
                 </div>
@@ -582,7 +582,7 @@ export function FeaturesSection() {
           <span className="text-foreground">for user authentication</span>
         </h3>
         <p className="text-foreground-lighter text-sm lg:text-base">
-          Social sign-in, email/password, magic links, phone auth, and more — with enterprise-grade
+          Social sign-in, email/password, magic links, phone auth, and more â€” with enterprise-grade
           security built on Postgres&apos; Row Level Security.
         </p>
       </div>
