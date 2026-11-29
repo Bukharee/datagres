@@ -125,7 +125,7 @@ const ChangelogDetailPage = ({
 }
 
 export const getStaticPaths: GetStaticPaths = async () => {
-  return { paths: [], fallback: 'blocking' }
+  return { paths: [], fallback: false }
 }
 
 export const getStaticProps: GetStaticProps<PageProps> = async ({ params }) => {
@@ -134,9 +134,7 @@ export const getStaticProps: GetStaticProps<PageProps> = async ({ params }) => {
 
   const entries = await getChangelogEntries()
   const entry = entries.find((e) => e.slug === slug)
-  // `revalidate` on notFound too, else Next.js caches the 404 forever — an entry
-  // requested before it went live would keep 404ing after publish.
-  if (!entry) return { notFound: true, revalidate: 900 }
+  if (!entry) return { notFound: true }
 
   const source = await mdxSerialize(entry.bodySection)
 
@@ -150,7 +148,6 @@ export const getStaticProps: GetStaticProps<PageProps> = async ({ params }) => {
       source,
       hasMarkdownVariant: CHANGELOG_PAGES.has(`changelog/${entry.slug}`),
     },
-    revalidate: 900,
   }
 }
 

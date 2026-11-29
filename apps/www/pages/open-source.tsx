@@ -89,7 +89,6 @@ export const getStaticProps: GetStaticProps<{ repos: GitHubRepo[] | null }> = as
   const repos = await fetchSupabaseRepos()
   return {
     props: { repos },
-    revalidate: repos ? 3600 : 60,
   }
 }
 

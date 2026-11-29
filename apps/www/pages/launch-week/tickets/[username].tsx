@@ -108,13 +108,12 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
       ogImageUrl,
       key: username,
     },
-    revalidate: 5,
   }
 }
 
 export const getStaticPaths: GetStaticPaths = async () => {
   return Promise.resolve({
     paths: [],
-    fallback: 'blocking',
+    fallback: false,
   })
 }
