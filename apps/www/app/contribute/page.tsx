@@ -4,17 +4,11 @@ import DefaultLayout from '~/components/Layouts/Default'
 import { ContributeGuard } from './ContributeGuard'
 
 // eslint-disable-next-line no-restricted-exports
-export default async function ContributePage({
-  searchParams,
-}: {
-  searchParams: Promise<{
-    product_area?: string | string[]
-    channel?: string
-    stack?: string | string[]
-    search?: string
-  }>
-}) {
-  const { product_area, channel, stack, search } = await searchParams
+export default async function ContributePage() {
+  const product_area = undefined
+  const channel = undefined
+  const stack = undefined
+  const search = undefined
 
   return (
     <ContributeGuard>
